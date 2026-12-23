@@ -22,13 +22,14 @@ jobs:
       uses: nuget/setup-nuget@v1
 
     - name: Restore NuGet packages
-      run: nuget restore skky.sln
+      run: nuget restore skky.sln -Verbosity detailed
+      shell: cmd
 
     - name: Build Solution (Debug)
-      run: msbuild skky.sln /p:Configuration=Debug /p:Platform="Any CPU" /v:minimal
+      run: msbuild skky.sln /p:Configuration=Debug /p:Platform="Any CPU" /v:detailed
 
     - name: Build Solution (Release)
-      run: msbuild skky.sln /p:Configuration=Release /p:Platform="Any CPU" /v:minimal
+      run: msbuild skky.sln /p:Configuration=Release /p:Platform="Any CPU" /v:detailed
 
     - name: Install xUnit Console Runner
       run: nuget install xunit.runner.console -OutputDirectory packages -Version 2.6.6
