@@ -10,7 +10,7 @@ echo.
 
 REM Build tests
 echo Building test projects...
-msbuild skky-libs.Tests\skky-libs.Tests.csproj /p:Configuration=Debug /p:Platform="Any CPU" /v:minimal
+msbuild skky.sln /restore /p:Configuration=Debug /p:Platform="Any CPU" /v:minimal
 
 if %ERRORLEVEL% NEQ 0 (
     echo Test build FAILED!
@@ -19,20 +19,8 @@ if %ERRORLEVEL% NEQ 0 (
 
 REM Run tests
 echo Running tests...
-if exist "packages\xunit.runner.console*" (
-    for /f "delims=" %%a in ('dir /b packages\xunit.runner.console*') do (
-        set xunitPath=packages\%%a\tools\net472\xunit.console.exe
-        if exist "!xunitPath!" (
-            "!xunitPath!" skky-libs.Tests\bin\Debug\skky-libs.Tests.dll
-            goto done
-        )
-    )
-)
+dotnet test skky-libs.Tests\skky-libs.Tests.csproj --no-build --configuration Debug
 
-echo xUnit test runner not found!
-exit /b 1
-
-:done
 if %ERRORLEVEL% EQU 0 (
     echo.
     echo All tests passed!

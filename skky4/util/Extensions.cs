@@ -709,7 +709,7 @@ namespace skky.util
 		#region Encode and Decode strings
 		public static byte[] Encode(this string str, int encoding)
 		{
-			return (str ?? string.Empty).Encode(Encoding.GetEncoding(encoding));
+			return (str ?? string.Empty).Encode(AnsiEncoding.Get(encoding));
 		}
 		public static byte[] Encode(this string str, Encoding encoding)
 		{

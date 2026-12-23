@@ -11,13 +11,13 @@ echo Building skky-libs.NET Solution
 echo Configuration: %Configuration%
 echo.
 
+REM Restore
+echo Restoring NuGet packages...
+msbuild skky.sln /t:Restore /v:minimal
+
 REM Clean
 echo Cleaning build artifacts...
 msbuild skky.sln /t:Clean /p:Configuration=%Configuration% /p:Platform="Any CPU" /v:minimal
-
-REM Restore
-echo Restoring NuGet packages...
-nuget restore skky.sln
 
 REM Build
 echo Building solution...

@@ -82,7 +82,7 @@ namespace skky.util
 
 			//Instantiate MD5CryptoServiceProvider, get bytes for original password and compute hash (encoded password)
 			md5 = new MD5CryptoServiceProvider();
-			originalBytes = ASCIIEncoding.Default.GetBytes(originalPassword);
+			originalBytes = AnsiEncoding.Default.GetBytes(originalPassword);
 			encodedBytes = md5.ComputeHash(originalBytes);
 
 			//Convert encoded bytes back to a 'readable' string

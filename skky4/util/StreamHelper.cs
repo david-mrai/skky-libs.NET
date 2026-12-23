@@ -31,7 +31,7 @@ namespace skky.util
 		{
 			if (stream != null)
 			{
-				Encoding enc = System.Text.Encoding.GetEncoding(encoding);
+				Encoding enc = AnsiEncoding.Get(encoding);
 				try
 				{
 					using(StreamReader sr = new StreamReader(stream, enc))

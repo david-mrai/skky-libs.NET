@@ -5,7 +5,6 @@ using System.Text;
 using System.Runtime.Serialization;
 using skky.Types;
 using System.Collections;
-using System.ServiceModel.Web;
 
 namespace skky.web
 {

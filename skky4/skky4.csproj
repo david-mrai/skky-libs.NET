@@ -1,227 +1,35 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProductVersion>9.0.30729</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{62E28009-A515-4B4F-B4DC-27FC747ACF80}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <TargetFrameworks>net48;net10.0</TargetFrameworks>
     <RootNamespace>skky</RootNamespace>
     <AssemblyName>skky</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
-    <PlatformTarget>AnyCPU</PlatformTarget>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <!-- BinaryFormatter in wwUtils: compiles, but .NET 10 no longer includes it, so it always throws. -->
+    <NoWarn>$(NoWarn);SYSLIB0011</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="log4net, Version=3.6.0.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a">
-      <HintPath>..\..\Geroix.NET\packages\log4net.3.6.0\lib\net462\log4net.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\..\Geroix.NET\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.ComponentModel.Composition" />
-    <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.configuration" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Data.Linq" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Runtime, Version=4.1.1.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\..\Geroix.NET\packages\System.Runtime.4.3.1\lib\net462\System.Runtime.dll</HintPath>
-      <Private>True</Private>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.ServiceModel" />
-    <Reference Include="System.ServiceModel.Web" />
-    <Reference Include="System.Web" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Xml" />
-    <Reference Include="TimeZoneConverter, Version=6.0.1.0, Culture=neutral, PublicKeyToken=e20ab7d0d9479841, processorArchitecture=MSIL">
-      <HintPath>..\..\Geroix.NET\packages\TimeZoneConverter.6.0.1\lib\net462\TimeZoneConverter.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="App\ProgramBase.cs" />
-    <Compile Include="Conversions\CelsiusToFahrenheit.cs" />
-    <Compile Include="Conversions\ConversionBase.cs" />
-    <Compile Include="Conversions\CubicKilometersToCubicMiles.cs" />
-    <Compile Include="Conversions\CubicMetersPerSecondToGallonsPerMinute.cs" />
-    <Compile Include="Conversions\CubicMetersToAcreFeet.cs" />
-    <Compile Include="Conversions\CubicMetersToCubicFeet.cs" />
-    <Compile Include="Conversions\CubicMetersToGallons.cs" />
-    <Compile Include="Conversions\GramsToPounds.cs" />
-    <Compile Include="Conversions\IConversion.cs" />
-    <Compile Include="Conversions\KilogramsPerKilometerToPoundsPerMile.cs" />
-    <Compile Include="Conversions\KilogramsPerLitreToPoundsPerUKGallon.cs" />
-    <Compile Include="Conversions\KilogramsPerLitreToPoundsPerUSGallon.cs" />
-    <Compile Include="Conversions\KilogramsPerM3ToPoundsPerImperialGallon.cs" />
-    <Compile Include="Conversions\KilogramsPerM3ToPoundsPerUSGallon.cs" />
-    <Compile Include="Conversions\KilogramsToPounds.cs" />
-    <Compile Include="Conversions\KilogramsToTons.cs" />
-    <Compile Include="Conversions\KilometersPerLitreToMilesPerGallon.cs" />
-    <Compile Include="Conversions\KilometersToMiles.cs" />
-    <Compile Include="Conversions\LitersToGallons.cs" />
-    <Compile Include="Conversions\MeasureObject.cs" />
-    <Compile Include="Conversions\OneHundredKilometersPerLitreToMilesPerGallon.cs" />
-    <Compile Include="Conversions\SquareKilometersToSquareMiles.cs" />
-    <Compile Include="Conversions\SquareMetersToSquareFeet.cs" />
-    <Compile Include="jqGrid\ActionParams.cs" />
-    <Compile Include="jqGrid\colModel.cs" />
-    <Compile Include="jqGrid\GridModelBase.cs" />
-    <Compile Include="jqGrid\gridInitModelObjectArray.cs" />
-    <Compile Include="jqGrid\gridInitModel.cs" />
-    <Compile Include="jqGrid\gridModel.cs" />
-    <Compile Include="jqGrid\gridModelObjectArray.cs" />
-    <Compile Include="jqGrid\GridModelRequest.cs" />
-    <Compile Include="jqGrid\GridModelResponse.cs" />
-    <Compile Include="LinqKit\ExpandableQuery.cs" />
-    <Compile Include="LinqKit\ExpressionExpander.cs" />
-    <Compile Include="LinqKit\ExpressionVisitor.cs" />
-    <Compile Include="LinqKit\Extensions.cs" />
-    <Compile Include="LinqKit\Linq.cs" />
-    <Compile Include="LinqKit\ParameterRebinder.cs" />
-    <Compile Include="LinqKit\PredicateBuilder.cs" />
-    <Compile Include="LinqKit\Utility.cs" />
-    <Compile Include="Models\JavascriptEnumAttribute.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Security\PasswordGenerator.cs" />
-    <Compile Include="Types\CallParams.cs" />
-    <Compile Include="Types\idts.cs" />
-    <Compile Include="Types\IEntityCreatedOn.cs" />
-    <Compile Include="Types\IEntityd.cs" />
-    <Compile Include="Types\InstrumentationBase.cs" />
-    <Compile Include="Types\ISkkyEntities.cs" />
-    <Compile Include="Types\IEntityObjectWithId.cs" />
-    <Compile Include="Types\JqueryAutocomplete.cs" />
-    <Compile Include="Types\ReturnStatusWithoutObject.cs" />
-    <Compile Include="Types\SkkyRepository.cs" />
-    <Compile Include="Types\StringLong.cs" />
-    <Compile Include="Types\StringIntGuid.cs" />
-    <Compile Include="Types\StringObject.cs" />
-    <Compile Include="Types\StringObjArray.cs" />
-    <Compile Include="Types\PropertyManagerSorter.cs" />
-    <Compile Include="Types\ReturnStatusException.cs" />
-    <Compile Include="Types\idName.cs" />
-    <Compile Include="Types\ReturnStatus.cs" />
-    <Compile Include="Types\StringIntInt.cs" />
-    <Compile Include="Types\IntIntDoubleDateTime.cs" />
-    <Compile Include="Types\DataRowManager.cs" />
-    <Compile Include="Types\DataTypeDescription.cs" />
-    <Compile Include="Types\DateSettings.cs" />
-    <Compile Include="Types\DoubleDouble.cs" />
-    <Compile Include="Types\SkkyCallParams.cs" />
-    <Compile Include="Types\GuidString.cs" />
-    <Compile Include="Types\GuidStringDouble.cs" />
-    <Compile Include="Types\GuidStringInt.cs" />
-    <Compile Include="Types\GuidStringIntDouble.cs" />
-    <Compile Include="Types\ILatitudeLongitude.cs" />
-    <Compile Include="Types\Key.cs" />
-    <Compile Include="Types\KeyValue.cs" />
-    <Compile Include="Types\LatitudeLongitude.cs" />
-    <Compile Include="Types\Property.cs" />
-    <Compile Include="Types\PropertyDateTime.cs" />
-    <Compile Include="Types\PropertyDouble.cs" />
-    <Compile Include="Types\PropertyGuid.cs" />
-    <Compile Include="Types\PropertyInt.cs" />
-    <Compile Include="Types\PropertyLong.cs" />
-    <Compile Include="Types\PropertyManager.cs" />
-    <Compile Include="Types\PropertyString.cs" />
-    <Compile Include="Types\PropertyT.cs" />
-    <Compile Include="Types\SerializableKeyValuePair.cs" />
-    <Compile Include="Types\SkkyObject.cs" />
-    <Compile Include="Types\StringDouble.cs" />
-    <Compile Include="Types\StringGuid.cs" />
-    <Compile Include="Types\StringInt.cs" />
-    <Compile Include="Types\StringIntDouble.cs" />
-    <Compile Include="Types\StringIntDoubleDateTime.cs" />
-    <Compile Include="Types\StringString.cs" />
-    <Compile Include="Types\StringStringInt.cs" />
-    <Compile Include="Types\WhereOperation.cs" />
-    <Compile Include="util\Converters.cs" />
-    <Compile Include="util\DateTimeHelper.cs" />
-    <Compile Include="util\EnumHelper.cs" />
-    <Compile Include="util\ExcelColumn.cs" />
-    <Compile Include="util\ExcelHelper.cs" />
-    <Compile Include="util\ExcelSpreadsheet.cs" />
-    <Compile Include="util\DcsWrapper.cs" />
-    <Compile Include="util\EnvironmentHelper.cs" />
-    <Compile Include="util\Eval.cs" />
-    <Compile Include="util\ExcelWorkbook.cs" />
-    <Compile Include="util\ExcelWriter.cs" />
-    <Compile Include="util\Extensions.cs" />
-    <Compile Include="util\ExtensionsJson.cs" />
-    <Compile Include="util\FileHelper.cs" />
-    <Compile Include="util\FileNameRotator.cs" />
-    <Compile Include="util\ImageHelper.cs" />
-    <Compile Include="util\ITrace.cs" />
-    <Compile Include="util\LinqExtensions.cs" />
-    <Compile Include="util\Mail.cs" />
-    <Compile Include="util\NumberDisplay.cs" />
-    <Compile Include="util\Parser.cs" />
-    <Compile Include="util\PhoneNumber.cs" />
-    <Compile Include="util\Security.cs" />
-    <Compile Include="util\StreamHelper.cs" />
-    <Compile Include="util\StringEnum.cs" />
-    <Compile Include="util\Trace.cs" />
-    <Compile Include="util\TraceBase.cs" />
-    <Compile Include="util\TraceListenerRollingFile.cs" />
-    <Compile Include="util\Utility.cs" />
-    <Compile Include="web\HttpRequestOptions.cs" />
-    <Compile Include="web\json.cs" />
-    <Compile Include="web\JsonRequestor.cs" />
-    <Compile Include="web\OAuthAppSettings.cs" />
-    <Compile Include="web\PopupMenu.cs" />
-    <Compile Include="web\skkyjson.cs" />
-    <Compile Include="util\XMLHelper.cs" />
-    <Compile Include="Westwind\wwAppConfiguration.cs" />
-    <Compile Include="Westwind\wwEncrypt.cs" />
-    <Compile Include="Westwind\wwUtils.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="app.config">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="packages.config" />
-  </ItemGroup>
-  <ItemGroup>
+    <!-- These files were never part of the build. -->
+    <Compile Remove="Types\EmissionsPoint.cs;Types\SkkyAirFlifo.cs;Types\SkkyEmmissionPnr.cs;Types\SkkySegment.cs" />
     <Content Include="ThirdParty\NPOI.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+    <PackageReference Include="log4net" Version="3.6.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="TimeZoneConverter" Version="6.0.1" />
   </ItemGroup>
-  <ItemGroup />
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Compile Remove="util\SmtpSettings.cs" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.0" />
+    <PackageReference Include="System.Data.OleDb" Version="10.0.0" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.0" />
+  </ItemGroup>
 </Project>

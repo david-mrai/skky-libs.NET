@@ -2,8 +2,9 @@
 
 ## Prerequisites
 
-- Visual Studio 2022 or later
+- Visual Studio 2026 or later (Visual Studio 2022 cannot build .NET 10 projects)
 - .NET Framework 4.8
+- .NET SDK 10 or later, and the .NET 10 runtime to run the tests
 - Git
 
 ## Quick Start

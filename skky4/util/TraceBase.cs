@@ -12,6 +12,14 @@ namespace skky.util
 	{
 		#region Constructors
 
+#if NET
+		static TraceBase()
+		{
+			// .NET 10 only loads the system.diagnostics section, with the trace listeners, when asked to.
+			TraceConfiguration.Register();
+		}
+#endif
+
 		protected TraceBase()
 		{
 			sourceID = null;

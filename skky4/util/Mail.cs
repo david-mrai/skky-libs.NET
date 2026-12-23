@@ -10,6 +10,23 @@ namespace skky.util
 	public static class Mail
 	{
 		private static readonly log4net.ILog logger = log4net.LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType.Name);
+
+		/// <summary>
+		/// Creates a client from the mail settings in the application config file. Sets the sender if the message has none.
+		/// </summary>
+		public static SmtpClient CreateClient(MailMessage msg)
+		{
+#if NET
+			var settings = SmtpSettings.Load();
+			if (null == msg.From && !string.IsNullOrWhiteSpace(settings.From))
+				msg.From = new MailAddress(settings.From);
+
+			return settings.CreateClient();
+#else
+			return new SmtpClient();
+#endif
+		}
+
 		public static void Send(string toEmails, string ccEmails, string subject, string body, IEnumerable<string> attachmentFileNames = null, string from = "")
 		{
 			var toArray = Parser.SplitAndTrimString(toEmails);
@@ -107,7 +124,7 @@ namespace skky.util
 				}
 
 				//var smtp = new System.Net.Mail.SmtpClient(emailHost);
-				var smtp = new SmtpClient();
+				var smtp = CreateClient(mm);
 				smtp.Send(mm);
 			}
 			catch (Exception ex)

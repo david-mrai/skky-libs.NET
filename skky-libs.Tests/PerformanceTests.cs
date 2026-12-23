@@ -103,7 +103,7 @@ namespace skky.Tests
             var sw = Stopwatch.StartNew();
             string result = "";
 
-            for (int i = 0; i < 1000; i++)
+            for (int i = 0; i < 10000; i++)
             {
                 result += i.ToString();
             }
@@ -113,7 +113,7 @@ namespace skky.Tests
 
             sw.Restart();
             var sb = new System.Text.StringBuilder();
-            for (int i = 0; i < 1000; i++)
+            for (int i = 0; i < 10000; i++)
             {
                 sb.Append(i);
             }

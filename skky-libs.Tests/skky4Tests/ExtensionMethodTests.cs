@@ -25,7 +25,7 @@ namespace skky.Tests.skky4Tests
         [InlineData("valid", false)]
         public void StringExtension_IsEmpty_ValidatesVariousInputs(string input, bool expected)
         {
-            bool result = string.IsNullOrEmpty(input);
+            bool result = string.IsNullOrWhiteSpace(input);
             Assert.Equal(expected, result);
         }
 
@@ -112,7 +112,7 @@ namespace skky.Tests.skky4Tests
         public void EnumerableExtension_Reverse_InvertsOrder()
         {
             var items = new List<int> { 1, 2, 3 };
-            var reversed = items.Reverse().ToList();
+            var reversed = items.AsEnumerable().Reverse().ToList();
             Assert.Equal(new[] { 3, 2, 1 }, reversed);
         }
     }

@@ -18,12 +18,13 @@ jobs:
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v1
 
-    - name: Setup NuGet
-      uses: nuget/setup-nuget@v1
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
 
     - name: Restore NuGet packages
-      run: nuget restore skky.sln -Verbosity detailed
-      shell: cmd
+      run: msbuild skky.sln /t:Restore /v:minimal
 
     - name: Build Solution (Debug)
       run: msbuild skky.sln /p:Configuration=Debug /p:Platform="Any CPU" /v:detailed
@@ -31,22 +32,5 @@ jobs:
     - name: Build Solution (Release)
       run: msbuild skky.sln /p:Configuration=Release /p:Platform="Any CPU" /v:detailed
 
-    - name: Install xUnit Console Runner
-      run: nuget install xunit.runner.console -OutputDirectory packages -Version 2.6.6
-
     - name: Run Unit Tests
-      run: |
-        $testDll = "skky-libs.Tests\bin\Debug\skky-libs.Tests.dll"
-        if (Test-Path $testDll) {
-          $xunitPath = Get-ChildItem "packages\xunit.runner.console*\tools\net472\xunit.console.exe" | Select-Object -First 1 -ExpandProperty FullName
-          if ($xunitPath) {
-            & $xunitPath $testDll
-          } else {
-            Write-Host "xUnit console runner not found"
-            exit 1
-          }
-        } else {
-          Write-Host "Test assembly not found at $testDll"
-          exit 1
-        }
-      shell: powershell
+      run: dotnet test skky-libs.Tests\skky-libs.Tests.csproj --no-build --configuration Debug
