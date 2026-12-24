@@ -3,7 +3,7 @@
 namespace skky.util
 {
 	/// <summary>
-	/// Gets encodings by code page the way .NET Framework does. On .NET 10, Encoding.Default is always UTF-8
+	/// Gets encodings by code page the way .NET Framework does. On .NET 11, Encoding.Default is always UTF-8
 	/// and the Windows code pages are unknown until their provider is registered.
 	/// </summary>
 	internal static class AnsiEncoding

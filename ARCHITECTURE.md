@@ -8,7 +8,7 @@ Skky-libs.NET is a suite of professional utility libraries providing common func
 
 ```
 skky-libs.NET/
-├── skky4/              Core utilities (.NET Framework 4.8 and .NET 10)
+├── skky4/              Core utilities (.NET Framework 4.8 and .NET 11)
 ├── skkyMVC/            ASP.NET MVC utilities
 ├── skkyMVC3/           Legacy MVC 3 compatibility
 ├── skkyWeb/            Web utilities
@@ -72,18 +72,18 @@ Core Utilities (skky4)
 - System packages (current versions)
 
 **Target frameworks**:
-- skky4 and the tests target .NET Framework 4.8 and .NET 10 (`net48;net10.0`)
-- skkyWeb and skkyMVC target .NET Framework 4.8 only. They are built on System.Web (Web Forms, charting, MVC 5), which does not exist on .NET 10
+- skky4 and the tests target .NET Framework 4.8 and .NET 11 (`net48;net11.0`)
+- skkyWeb and skkyMVC target .NET Framework 4.8 only. They are built on System.Web (Web Forms, charting, MVC 5), which does not exist on .NET 11
 
-### Using skky4 on .NET 10
+### Using skky4 on .NET 11
 
-- .NET 10 refuses to load a config file with an undeclared `system.net` section. Declare it in the .NET 10 copy of the file, which `Mail` still reads its SMTP settings from. .NET Framework rejects this declaration, so the two need separate files:
+- .NET 11 refuses to load a config file with an undeclared `system.net` section. Declare it in the .NET 11 copy of the file, which `Mail` still reads its SMTP settings from. .NET Framework rejects this declaration, so the two need separate files:
   ```xml
   <configSections>
     <section name="system.net" type="System.Configuration.IgnoreSection, System.Configuration.ConfigurationManager" />
   </configSections>
   ```
-- Binary serialization in `wwUtils` does not work: .NET 10 no longer includes `BinaryFormatter`. `SerializeObject` returns false and `DeSerializeObject` throws. Use XML serialization
+- Binary serialization in `wwUtils` does not work: .NET 11 no longer includes `BinaryFormatter`. `SerializeObject` returns false and `DeSerializeObject` throws. Use XML serialization
 - Excel (OLE DB), image and registry helpers only work on Windows
 
 ## Best Practices

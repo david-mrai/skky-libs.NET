@@ -8,7 +8,7 @@ using System.Xml.Linq;
 namespace skky.util
 {
 	/// <summary>
-	/// Reads system.net/mailSettings/smtp from the application config file, which SmtpClient no longer does on .NET 10.
+	/// Reads system.net/mailSettings/smtp from the application config file, which SmtpClient no longer does on .NET 11.
 	/// </summary>
 	public class SmtpSettings
 	{

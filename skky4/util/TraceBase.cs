@@ -15,7 +15,7 @@ namespace skky.util
 #if NET
 		static TraceBase()
 		{
-			// .NET 10 only loads the system.diagnostics section, with the trace listeners, when asked to.
+			// .NET 11 only loads the system.diagnostics section, with the trace listeners, when asked to.
 			TraceConfiguration.Register();
 		}
 #endif

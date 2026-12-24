@@ -7,7 +7,7 @@ using skky.util;
 namespace skky.Tests.skky4Tests
 {
     /// <summary>
-    /// Results that must be the same on .NET Framework and .NET 10, such as stored password hashes
+    /// Results that must be the same on .NET Framework and .NET 11, such as stored password hashes
     /// </summary>
     public class FrameworkParityTests
     {
@@ -43,7 +43,7 @@ namespace skky.Tests.skky4Tests
             Assert.Equal("caf\u00e9", util.Security.DecryptString(encrypted, "passphrase"));
         }
 
-        // Grid searches. string.Contains has more overloads on .NET 10.
+        // Grid searches. string.Contains has more overloads on .NET 11.
         [Theory]
         [InlineData("cn", "Pi one,Pi two")]
         [InlineData("nc", "Fan")]
