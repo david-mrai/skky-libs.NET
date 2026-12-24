@@ -1,5 +1,6 @@
 using System;
 using System.Configuration;
+using System.IO;
 using System.Net;
 using System.Net.Mail;
 using System.Xml.Linq;
@@ -25,6 +26,11 @@ namespace skky.util
 			var smtp = XDocument.Load(configFile).Root?.Element("system.net")?.Element("mailSettings")?.Element("smtp");
 			if (null == smtp)
 				throw new ConfigurationErrorsException("No system.net/mailSettings/smtp section found in " + configFile + ".");
+
+			// The section can be in a file of its own, next to the config file.
+			var source = (string)smtp.Attribute("configSource");
+			if (!string.IsNullOrEmpty(source))
+				smtp = XDocument.Load(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(configFile)), source)).Root;
 
 			return new SmtpSettings { smtp = smtp, From = (string)smtp.Attribute("from") };
 		}
