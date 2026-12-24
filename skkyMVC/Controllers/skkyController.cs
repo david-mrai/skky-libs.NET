@@ -17,6 +17,7 @@ using System.ComponentModel;
 
 namespace skkyMVC.Controllers
 {
+	// MVC offers every public method of a controller as a web address: mark helpers with NonAction, or make them protected.
 	public class skkyController : Controller
 	{
 		public const string Const_FileURLPath = "/App_Data";
@@ -32,6 +33,7 @@ namespace skkyMVC.Controllers
 
 		public string JsonDeserialize { get; private set; }
 
+		[NonAction]
 		public FileResult ExcelFile(byte[] bytes, string fileName = null)
 		{
 			if(!string.IsNullOrWhiteSpace(fileName))
@@ -71,6 +73,7 @@ namespace skkyMVC.Controllers
 			return s;
 		}
 
+		[NonAction]
 		public string AddGridExceptionToReturnStatus(string action, Exception ex, string actionType = "", [CallerMemberName]string callerMethodName = "")
 		{
 			string str = "Exception while ";
@@ -275,6 +278,7 @@ namespace skkyMVC.Controllers
 			return dirToSaveIn;
 		}
 ﻿
+		[NonAction]
 		public string ReverseMapPath(string path)
 		{
 			string appPath = HttpContext.Server.MapPath("~");
@@ -319,6 +323,7 @@ namespace skkyMVC.Controllers
 		}
 
 		#region Razor Render to string
+		[NonAction]
 		public string RazorRender(string DefaultAction)
 		{
 			string Cache = string.Empty;
@@ -334,6 +339,7 @@ namespace skkyMVC.Controllers
 			return Cache;
 		}
 
+		[NonAction]
 		public string RenderRazorViewToString(string viewName, object model)
 		{
 			ViewData.Model = model;
@@ -368,10 +374,12 @@ namespace skkyMVC.Controllers
 		}
 		#endregion
 
+		[NonAction]
 		public FileResult GetFileResult(string filename, string mimeType)
 		{
 			return File(filename, mimeType);
 		}
+		[NonAction]
 		public FileResult GetPdf(string filename)
 		{
 			if(!System.IO.File.Exists(filename))
@@ -380,6 +388,7 @@ namespace skkyMVC.Controllers
 			return GetFileResult(filename, System.Net.Mime.MediaTypeNames.Application.Pdf);
 		}
 
+		[NonAction]
 		public List<int> GetCheckBoxInts(string ids)
 		{
 			List<string> chkboxStrings = GetCheckBoxStrings(ids);
@@ -390,6 +399,7 @@ namespace skkyMVC.Controllers
 
 			return chkboxInts;
 		}
+		[NonAction]
 		public List<string> GetCheckBoxStrings(string ids)
 		{
 			ids = (ids ?? string.Empty).Trim().TrimStart('[').TrimEnd(']').Trim();
@@ -591,6 +601,7 @@ namespace skkyMVC.Controllers
 
 			return new StreamReader(req).ReadToEnd();
 		}
+		[NonAction]
 		public FileResult ExcelFileForExcel2003(IEnumerable<object> lstObjects, string fileName, string sheetName = "Sheet1")
 		{
 			MemoryStream ms = ExcelHelper.ToMemoryStreamForExcel2003(lstObjects, sheetName);
@@ -605,6 +616,7 @@ namespace skkyMVC.Controllers
 		/// <typeparam name="T">Object type to export.</typeparam>
 		/// <param name="data"></param>
 		/// <param name="output">Stream to write the output. Usually Response.Out</param>
+		[NonAction]
 		public void WriteHtmlTable<T>(IEnumerable<T> data, TextWriter output)
 		{
 			//Writes markup characters and text to an ASP.NET server control output stream. This class provides formatting capabilities that ASP.NET server controls use when rendering markup to clients.

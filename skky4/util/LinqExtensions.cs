@@ -225,7 +225,7 @@ namespace skky.util
 					break;
 				//string.Contains()
 				case WhereOperation.cn:
-					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains"), Expression.Constant(value));
+					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains", new[] { typeof(string) }), Expression.Constant(value));
 					lambda = Expression.Lambda(condition, parameter);
 					break;
 				case WhereOperation.en:
@@ -250,7 +250,7 @@ namespace skky.util
 					lambda = Expression.Lambda(condition, parameter);
 					break;
 				case WhereOperation.@in:
-					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains"), Expression.Constant(value));
+					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains", new[] { typeof(string) }), Expression.Constant(value));
 					lambda = Expression.Lambda(condition, parameter);
 					break;
 				case WhereOperation.le:
@@ -262,7 +262,7 @@ namespace skky.util
 					lambda = Expression.Lambda(condition, parameter);
 					break;
 				case WhereOperation.nc:
-					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains"), Expression.Constant(value));
+					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains", new[] { typeof(string) }), Expression.Constant(value));
 					lambda = Expression.Lambda(Expression.Not(condition), parameter);
 					break;
 				//not equal !=
@@ -271,7 +271,7 @@ namespace skky.util
 					lambda = Expression.Lambda(condition, parameter);
 					break;
 				case WhereOperation.ni:
-					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains"), Expression.Constant(value));
+					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains", new[] { typeof(string) }), Expression.Constant(value));
 					lambda = Expression.Lambda(Expression.Not(condition), parameter);
 					break;
 				case WhereOperation.nn:
@@ -394,7 +394,7 @@ namespace skky.util
 					}
 					else if(memberAccess.Type == typeof(string))
 					{
-						condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains"), Expression.Constant(value));
+						condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains", new[] { typeof(string) }), Expression.Constant(value));
 					}
 					else
 					{
@@ -424,7 +424,7 @@ namespace skky.util
 					condition = Expression.GreaterThan(memberAccess, filter);
 					break;
 				case WhereOperation.@in:
-					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains"), Expression.Constant(value));
+					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains", new[] { typeof(string) }), Expression.Constant(value));
 					break;
 				case WhereOperation.le:
 					condition = Expression.LessThanOrEqual(memberAccess, filter);
@@ -433,7 +433,7 @@ namespace skky.util
 					condition = Expression.LessThan(memberAccess, filter);
 					break;
 				case WhereOperation.nc:
-					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains"), Expression.Constant(value));
+					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains", new[] { typeof(string) }), Expression.Constant(value));
 					condition = Expression.Not(condition);
 					break;
 				//not equal !=
@@ -441,7 +441,7 @@ namespace skky.util
 					condition = Expression.NotEqual(memberAccess, filter);
 					break;
 				case WhereOperation.ni:
-					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains"), Expression.Constant(value));
+					condition = Expression.Call(memberAccess, typeof(string).GetMethod("Contains", new[] { typeof(string) }), Expression.Constant(value));
 					condition = Expression.Not(condition);
 					break;
 				case WhereOperation.nn:
