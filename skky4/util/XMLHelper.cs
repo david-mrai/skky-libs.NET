@@ -424,7 +424,10 @@ namespace skky.util
 				ms = new MemoryStream();
 
 				XmlSerializer xml = new XmlSerializer(o.GetType());
-				xml.Serialize(ms, o);
+				// Without an encoding in the XML declaration, which .NET Framework never wrote and .NET does.
+				// SQL Server refuses to save a string that says it is UTF-8 in an xml column.
+				var writer = new XmlTextWriter(ms, null) { Formatting = Formatting.Indented };
+				xml.Serialize(writer, o);
 				ms.Seek(0, SeekOrigin.Begin);
 
 				using (var sr = new StreamReader(ms))
