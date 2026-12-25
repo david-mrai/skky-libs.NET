@@ -11,7 +11,7 @@ namespace skky.web
 	[DataContract]
 //	[KnownType(typeof(PopupMenu))]
 //	[KnownType(typeof(Hashtable))]
-	public class skkyjson
+	public class @skkyjson
 	{
 		public skkyjson()
 		{

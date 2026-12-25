@@ -22,6 +22,7 @@ namespace skky.Types
 
 		// A constructor is needed for serialization when an
 		// exception propagates from a remoting server to the client. 
+		[Obsolete("Serialization of exceptions is obsolete in .NET.", DiagnosticId = "SYSLIB0051")]
 		protected ReturnStatusException(System.Runtime.Serialization.SerializationInfo info,
 	        System.Runtime.Serialization.StreamingContext context)
 			: base(info, context)
@@ -46,6 +47,7 @@ namespace skky.Types
 		}
 
 		//[SecurityPermission(SecurityAction.Demand, SerializationFormatter = true)]
+		[Obsolete("Serialization of exceptions is obsolete in .NET.", DiagnosticId = "SYSLIB0051")]
 		public override void GetObjectData(SerializationInfo info, StreamingContext context)
 		{
 			base.GetObjectData(info, context);

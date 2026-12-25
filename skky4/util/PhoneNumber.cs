@@ -4,7 +4,6 @@ using System.ComponentModel.Design.Serialization;
 using System.Globalization;
 using System.Reflection;
 using System.Runtime.Serialization;
-using System.Security.Permissions;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -269,7 +268,6 @@ namespace skky.util
         /// <param name="info">A <see cref="SerializationInfo"/> object that contains the information required to serialize the <see cref="PhoneNumber"/> instance.</param>
         /// <param name="context">A <see cref="StreamingContext"/> structure that contains the source and destination of the serialized stream associated with the <see cref="PhoneNumber"/> instance.</param>
         /// <exception cref="ArgumentNullException"><b>info</b> is null.</exception>
-        [SecurityPermission(SecurityAction.LinkDemand, Flags = SecurityPermissionFlag.SerializationFormatter)]
         public void GetObjectData(SerializationInfo info, StreamingContext context)
         {
             if (info == null)

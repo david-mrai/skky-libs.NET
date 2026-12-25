@@ -165,7 +165,7 @@ namespace skky.Types
 		/// <returns>The encrypted string value.</returns>
 		public static string CreateMD5(string value)
 		{
-			var data = new MD5CryptoServiceProvider().ComputeHash(Encoding.UTF8.GetBytes(value));
+			var data = MD5.HashData(Encoding.UTF8.GetBytes(value));
 			return data.Aggregate("", (s, b) => s + b.ToString("x2"));
 		}
 	}

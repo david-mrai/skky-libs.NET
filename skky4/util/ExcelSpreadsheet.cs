@@ -11,6 +11,7 @@ using System.Reflection;
 
 namespace skky.util
 {
+	[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 	public class ExcelSpreadsheet
 	{
 		private string name;

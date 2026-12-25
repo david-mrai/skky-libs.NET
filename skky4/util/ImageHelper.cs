@@ -7,6 +7,7 @@ using System.Text;
 
 namespace skky.util
 {
+	[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 	public static class ImageHelper
 	{
 ﻿		public enum ImageSize

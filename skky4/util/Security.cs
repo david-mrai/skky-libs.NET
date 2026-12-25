@@ -12,7 +12,7 @@ namespace skky.util
 		public static string HashString(this string s)
 		{
 			byte[] data1ToHash = s.EncodeUnicode();
-			byte[] hashvalue = (new MD5CryptoServiceProvider()).ComputeHash(data1ToHash);
+			byte[] hashvalue = MD5.HashData(data1ToHash);
 
 			return BitConverter.ToString(hashvalue);
 		}
@@ -21,8 +21,8 @@ namespace skky.util
 		{
 			byte[] data1ToHash = str1.EncodeUnicode();
 			byte[] data2ToHash = str2.EncodeUnicode();
-			byte[] hashvalue1 = (new MD5CryptoServiceProvider()).ComputeHash(data1ToHash);
-			byte[] hashvalue2 = (new MD5CryptoServiceProvider()).ComputeHash(data2ToHash);
+			byte[] hashvalue1 = MD5.HashData(data1ToHash);
+			byte[] hashvalue2 = MD5.HashData(data2ToHash);
 			int i = 0;
 			bool bval = true;
 			do
@@ -43,7 +43,7 @@ namespace skky.util
 		public static string HashPassword(string password)
 		{
 			byte[] bytes = Encoding.Unicode.GetBytes(password);
-			byte[] inArray = HashAlgorithm.Create("SHA1").ComputeHash(bytes);
+			byte[] inArray = SHA1.HashData(bytes);
 
 			return Convert.ToBase64String(inArray);
 		}
@@ -51,15 +51,14 @@ namespace skky.util
 		public static string HashPasswordMD5(string password)
 		{
 			byte[] bytes = Encoding.Unicode.GetBytes(password);
-			byte[] inArray = HashAlgorithm.Create("MD5").ComputeHash(bytes);
+			byte[] inArray = MD5.HashData(bytes);
 
 			return Convert.ToBase64String(inArray);
 		}
 		// This one returns binary characters.
 		public static string EncryptPasswordMD5(string data)
 		{
-			MD5CryptoServiceProvider md5 = new MD5CryptoServiceProvider();
-			byte[] result = md5.ComputeHash(Encoding.UTF8.GetBytes(data));
+			byte[] result = MD5.HashData(Encoding.UTF8.GetBytes(data));
 
 			return Encoding.UTF8.GetString(result);
 		}
@@ -78,12 +77,10 @@ namespace skky.util
 			//Declarations
 			Byte[] originalBytes;
 			Byte[] encodedBytes;
-			MD5 md5;
 
-			//Instantiate MD5CryptoServiceProvider, get bytes for original password and compute hash (encoded password)
-			md5 = new MD5CryptoServiceProvider();
+			//Get bytes for original password and compute hash (encoded password)
 			originalBytes = AnsiEncoding.Default.GetBytes(originalPassword);
-			encodedBytes = md5.ComputeHash(originalBytes);
+			encodedBytes = MD5.HashData(originalBytes);
 
 			//Convert encoded bytes back to a 'readable' string
 			return BitConverter.ToString(encodedBytes);
@@ -102,11 +99,10 @@ namespace skky.util
 
 			// which is a valid length for the TripleDES encoder we use below
 
-			MD5CryptoServiceProvider HashProvider = new MD5CryptoServiceProvider();
-			byte[] TDESKey = HashProvider.ComputeHash(UTF8.GetBytes(Passphrase));
+			byte[] TDESKey = MD5.HashData(UTF8.GetBytes(Passphrase));
 
-			// Step 2. Create a new TripleDESCryptoServiceProvider object
-			TripleDESCryptoServiceProvider TDESAlgorithm = new TripleDESCryptoServiceProvider();
+			// Step 2. Create a new TripleDES object
+			TripleDES TDESAlgorithm = TripleDES.Create();
 			// Step 3. Setup the encoder
 			TDESAlgorithm.Key = TDESKey;
 			TDESAlgorithm.Mode = CipherMode.ECB;
@@ -122,9 +118,8 @@ namespace skky.util
 			}
 			finally
 			{
-				// Clear the TripleDes and Hashprovider services of any sensitive information
+				// Clear the TripleDES service of any sensitive information
 				TDESAlgorithm.Clear();
-				HashProvider.Clear();
 			}
 			// Step 6. Return the encrypted string as a base64 encoded string
 			return Convert.ToBase64String(Results);
@@ -139,11 +134,10 @@ namespace skky.util
 			// We use the MD5 hash generator as the result is a 128 bit byte array
 			// which is a valid length for the TripleDES encoder we use below
 
-			MD5CryptoServiceProvider HashProvider = new MD5CryptoServiceProvider();
-			byte[] TDESKey = HashProvider.ComputeHash(UTF8.GetBytes(Passphrase));
+			byte[] TDESKey = MD5.HashData(UTF8.GetBytes(Passphrase));
 
-			// Step 2. Create a new TripleDESCryptoServiceProvider object
-			TripleDESCryptoServiceProvider TDESAlgorithm = new TripleDESCryptoServiceProvider();
+			// Step 2. Create a new TripleDES object
+			TripleDES TDESAlgorithm = TripleDES.Create();
 
 			// Step 3. Setup the decoder
 			TDESAlgorithm.Key = TDESKey;
@@ -160,9 +154,8 @@ namespace skky.util
 			}
 			finally
 			{
-				// Clear the TripleDes and Hashprovider services of any sensitive information
+				// Clear the TripleDES service of any sensitive information
 				TDESAlgorithm.Clear();
-				HashProvider.Clear();
 			}
 			// Step 6. Return the decrypted string in UTF8 format
 			return UTF8.GetString(Results);

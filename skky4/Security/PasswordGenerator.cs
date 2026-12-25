@@ -42,10 +42,7 @@ namespace skky.Security
 
 			do
 			{
-				using (RNGCryptoServiceProvider rng = new RNGCryptoServiceProvider())
-				{
-					rng.GetBytes(rndnum);
-				}
+				RandomNumberGenerator.Fill(rndnum);
 				urndnum = System.BitConverter.ToUInt32(rndnum, 0);
 			} while (urndnum >= xcludeRndBase);
 
