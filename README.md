@@ -5,7 +5,7 @@ Professional C# utility libraries for enterprise applications.
 ## Projects
 
 ### skky4
-Core utility library for .NET Framework 4.8 and .NET 11 applications
+Core utility library for .NET 11 applications
 - Base classes and interfaces
 - Common utilities
 - Type helpers

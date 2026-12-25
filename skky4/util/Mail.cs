@@ -17,15 +17,11 @@ namespace skky.util
 		/// </summary>
 		public static SmtpClient CreateClient(MailMessage msg)
 		{
-#if NET
 			var settings = SmtpSettings.Load();
 			if (null == msg.From && !string.IsNullOrWhiteSpace(settings.From))
 				msg.From = new MailAddress(settings.From);
 
 			var client = settings.CreateClient();
-#else
-			var client = new SmtpClient();
-#endif
 			try
 			{
 				OutboundGuard.Check(client, msg);

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net48;net11.0</TargetFrameworks>
+    <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>skky.Tests</RootNamespace>
     <AssemblyName>skky-libs.Tests</AssemblyName>
     <IsPackable>false</IsPackable>

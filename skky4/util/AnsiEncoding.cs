@@ -8,12 +8,10 @@ namespace skky.util
 	/// </summary>
 	internal static class AnsiEncoding
 	{
-#if NET
 		static AnsiEncoding()
 		{
 			Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 		}
-#endif
 
 		/// <summary>
 		/// The ANSI code page of the system, which is what Encoding.Default is on .NET Framework.

@@ -8,7 +8,7 @@ Skky-libs.NET is a suite of professional utility libraries providing common func
 
 ```
 skky-libs.NET/
-├── skky4/              Core utilities (.NET Framework 4.8 and .NET 11)
+├── skky4/              Core utilities (.NET 11)
 ├── skky-libs.Tests/    Test suite
 └── scripts/            Build & automation scripts
 ```
@@ -49,12 +49,12 @@ Core Utilities (skky4)
 - System packages (current versions)
 
 **Target frameworks**:
-- skky4 and the tests target .NET Framework 4.8 and .NET 11 (`net48;net11.0`)
+- skky4 and the tests target .NET 11 (`net11.0`)
 - The old web projects skkyWeb, skkyMVC and skkyMVC3 were removed. They were built on System.Web, which does not exist on .NET 11, and are in the branch `archive/web-projects`
 
 ### Using skky4 on .NET 11
 
-- .NET 11 refuses to load a config file with an undeclared `system.net` section. Declare it in the .NET 11 copy of the file, which `Mail` still reads its SMTP settings from. .NET Framework rejects this declaration, so the two need separate files:
+- .NET 11 refuses to load a config file with an undeclared `system.net` section. `Mail` still reads its SMTP settings from that section, so declare it:
   ```xml
   <configSections>
     <section name="system.net" type="System.Configuration.IgnoreSection, System.Configuration.ConfigurationManager" />

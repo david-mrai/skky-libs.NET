@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net48;net11.0</TargetFrameworks>
+    <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>skky</RootNamespace>
     <AssemblyName>skky</AssemblyName>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
@@ -15,15 +15,7 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
     <PackageReference Include="TimeZoneConverter" Version="6.0.1" />
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
-    <Compile Remove="util\SmtpSettings.cs" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.Configuration" />
-    <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.Web" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+  <ItemGroup>
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="11.0.1" />
     <PackageReference Include="System.Data.OleDb" Version="11.0.1" />
     <PackageReference Include="System.Drawing.Common" Version="11.0.1" />

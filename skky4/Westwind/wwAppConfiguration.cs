@@ -357,11 +357,7 @@ namespace Westwind.Tools
 		/// <returns>Void</returns>
 		public bool WriteKeysToConfig() 
 		{
-#if NET
 			return WriteKeysToConfig( ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None).FilePath );
-#else
-			return WriteKeysToConfig( AppDomain.CurrentDomain.SetupInformation.ConfigurationFile );
-#endif
 		}
 
 		/// <summary>

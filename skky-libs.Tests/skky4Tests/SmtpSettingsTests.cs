@@ -1,4 +1,3 @@
-#if !NET48
 using skky.util;
 using System;
 using System.IO;
@@ -41,4 +40,3 @@ namespace skky.Tests
 		}
 	}
 }
-#endif
