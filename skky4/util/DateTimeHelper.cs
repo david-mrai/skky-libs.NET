@@ -122,7 +122,7 @@ namespace skky.util
 		public static string ToPublicDateTimeFormat(this DateTime dt, string timezone = "")
 		{
 			string result = null;
-			if (null != dt && DateTime.MinValue != dt && DateTime.MaxValue != dt)
+			if (DateTime.MinValue != dt && DateTime.MaxValue != dt)
 				result = dt.ApplyTimeZone(timezone).ToString(PublicDateTimeFormat, CultureInfo.InvariantCulture);
 
 			return result;
@@ -235,7 +235,7 @@ namespace skky.util
 
 		public static int ToDateKey(this DateTime dt)
 		{
-			return dt == null ? 0 : dt.Year * 10000 + dt.Month * 100 + dt.Day;
+			return dt.Year * 10000 + dt.Month * 100 + dt.Day;
 		}
 		public static DateTime FromDateKey(this int dateKey)
 		{
@@ -263,9 +263,6 @@ namespace skky.util
 		}
 		public static string ToSummaryString(this DateTime instance)
 		{
-			if (null == instance)
-				return string.Empty;
-
 			return instance.ToString(PublicDateFormat);
 		}
 
@@ -387,16 +384,24 @@ namespace skky.util
 		{
 			string msg = string.Empty;
 			TimeSpan ts = dtEnd - dtStart;
-			if (ts.Minutes > 0)
+			int hours = (int)ts.TotalHours;
+			if (hours > 0)
+				msg += hours.ToString() + "h";
+			if (ts.Minutes > 0 || hours > 0)
+			{
+				if (!string.IsNullOrEmpty(msg))
+					msg += " ";
+
 				msg += ts.Minutes.ToString() + "m";
-			if (ts.Seconds > 0 || ts.Minutes > 0)
+			}
+			if (ts.Seconds > 0 || ts.Minutes > 0 || hours > 0)
 			{
 				if (!string.IsNullOrEmpty(msg))
 					msg += " ";
 
 				msg += ts.Seconds.ToString() + "s";
 			}
-			if (ts.Milliseconds > 0 || ts.Seconds > 0 || ts.Minutes > 0)
+			if (ts.Milliseconds > 0 || ts.Seconds > 0 || ts.Minutes > 0 || hours > 0)
 			{
 				if (!string.IsNullOrEmpty(msg))
 					msg += " ";
@@ -407,11 +412,13 @@ namespace skky.util
 			return msg;
 		}
 
+		public static DateTime FirstDayOfQuarter(DateTime dt)
+		{
+			return new DateTime(dt.Year, dt.Month - (dt.Month - 1) % 3, 1);
+		}
+
 		public static DateTime DateAtMidnight(DateTime dt)
 		{
-			if (null == dt)
-				dt = new DateTime();
-
 			return new DateTime(dt.Year, dt.Month, dt.Day);
 		}
 	}

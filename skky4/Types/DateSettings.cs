@@ -214,6 +214,11 @@ namespace skky.Types
 		}
 		public DateTime? GetStartDateTimeWithNull()
 		{
+			return GetStartDateTimeWithNull(DateTime.Now);
+		}
+		/// <param name="current">The time that relative periods, such as the previous quarter, count from.</param>
+		public DateTime? GetStartDateTimeWithNull(DateTime current)
+		{
 			if (TimeConfigOption == 0)
 			{
 				if (!ShowAllDates)
@@ -247,7 +252,6 @@ namespace skky.Types
 				if(timePeriod.EndsWith("s"))
 					timePeriod = timePeriod.Substring(0, timePeriod.Length - 1);
 
-				DateTime current = DateTime.Now;
 				switch ((TimeFrame ?? string.Empty).Left(4).ToLower())
 				{
 					case CONST_prev:
@@ -259,8 +263,7 @@ namespace skky.Types
 								current = current.AddMonths(-1 * NumberOfPeriods).Date;
 								return new DateTime(current.Year, current.Month, 1);
 							case CONST_quarter:
-								current = current.AddMonths(-3 * NumberOfPeriods).Date;
-								return new DateTime(current.Year, current.Month, 1);
+								return DateTimeHelper.FirstDayOfQuarter(current.AddMonths(-3 * NumberOfPeriods));
 							case CONST_year:
 								current = current.AddYears(-1 * NumberOfPeriods).Date;
 								return new DateTime(current.Year, 1, 1);
@@ -277,8 +280,7 @@ namespace skky.Types
 								current = current.AddMonths(-1 * (NumberOfPeriods - 1)).Date;
 								return new DateTime(current.Year, current.Month, 1).Date;
 							case CONST_quarter:
-								current = current.AddMonths(-3 * (NumberOfPeriods - 1)).Date;
-								return new DateTime(current.Year, current.Month - (current.Month % 3) + 1, 1).Date;
+								return DateTimeHelper.FirstDayOfQuarter(current.AddMonths(-3 * (NumberOfPeriods - 1)));
 							case CONST_year:
 								current = current.AddYears(-1 * (NumberOfPeriods - 1)).Date;
 								return new DateTime(current.Year, 1, 1);
@@ -355,6 +357,11 @@ namespace skky.Types
 		}
 		public DateTime? GetEndDateTimeWithNull()
 		{
+			return GetEndDateTimeWithNull(DateTime.Now);
+		}
+		/// <param name="current">The time that relative periods, such as the previous quarter, count from.</param>
+		public DateTime? GetEndDateTimeWithNull(DateTime current)
+		{
 			if (TimeConfigOption == 0)
 			{
 				if (!ShowAllDates)
@@ -389,7 +396,6 @@ namespace skky.Types
 				if (timePeriod.EndsWith("s"))
 					timePeriod = timePeriod.Substring(0, timePeriod.Length - 1);
 
-				DateTime current = DateTime.Now;
 				switch ((TimeFrame ?? string.Empty).Left(4).ToLower())
 				{
 					case CONST_prev:
@@ -400,7 +406,7 @@ namespace skky.Types
 							case CONST_month:
 								return new DateTime(current.Year, current.Month, 1).Date;
 							case CONST_quarter:
-								return new DateTime(current.Year, current.Month - (current.Month % 3) + 1, 1).Date;
+								return DateTimeHelper.FirstDayOfQuarter(current);
 							case CONST_year:
 								current = current.Date;
 								return new DateTime(current.Year, 1, 1);

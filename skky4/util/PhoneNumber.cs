@@ -863,10 +863,6 @@ namespace skky.util
             {
                 return false;
             }
-            if (object.ReferenceEquals(this, obj) == true)
-            {
-                return true;
-            }
             if (obj.GetType() == typeof(PhoneNumber))
             {
                 PhoneNumber pn = (PhoneNumber)obj;
@@ -940,10 +936,6 @@ namespace skky.util
         /// <returns>TRUE if the two instances are equal, otherwise, FALSE.</returns>
         public static bool operator ==(PhoneNumber left, PhoneNumber right)
         {
-            if (object.ReferenceEquals(left, null))
-            {
-                return object.ReferenceEquals(right, null);
-            }
             return left.Equals(right);
         }
 
