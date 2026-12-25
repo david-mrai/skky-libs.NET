@@ -40,14 +40,6 @@ start skky.sln
 - Base classes and interfaces
 - Build first - other projects depend on it
 
-### skkyMVC / skkyWeb
-- MVC and web utilities
-- Depend on skky4
-
-### skkyMVC3
-- Legacy MVC 3 support
-- Independent project for compatibility
-
 ### skky-libs.Tests
 - Unit tests for all projects
 - xUnit framework

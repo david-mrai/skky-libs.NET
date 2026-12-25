@@ -83,18 +83,6 @@ Pull requests are reviewed for:
 - Use extension methods for utilities
 - Document all public APIs
 
-### skkyMVC / skkyWeb
-- Build on skky4 utilities
-- Follow MVC conventions
-- Include HTML/HTTP examples
-- Test with realistic scenarios
-
-### skkyMVC3 (Legacy)
-- Maintain compatibility with MVC 3
-- Document differences from skkyMVC
-- Plan deprecation if applicable
-- Support existing implementations
-
 ## Questions?
 
 - Check existing documentation

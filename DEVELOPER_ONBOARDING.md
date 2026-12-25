@@ -21,9 +21,6 @@ nuget restore skky.sln
 
 ### 2. Explore Projects (30 min)
 - **skky4**: Core utilities - review base classes and interfaces
-- **skkyMVC**: MVC utilities - understand controller helpers
-- **skkyWeb**: Web utilities - learn HTTP helpers
-- **skkyMVC3**: Legacy code - understand backward compatibility
 
 ### 3. Run Tests (15 min)
 ```bash
@@ -90,7 +87,7 @@ git push origin feature/your-feature
 ## Common Tasks
 
 ### Add New Utility Function
-1. Add to appropriate project (skky4, skkyMVC, skkyWeb)
+1. Add to skky4
 2. Use extension methods where possible
 3. Add unit tests
 4. Add XML documentation

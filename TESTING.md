@@ -9,10 +9,7 @@ Skky-libs.NET uses xUnit for comprehensive unit testing.
 ### Project Organization
 ```
 skky-libs.Tests/
-├── skky4Tests/
-├── skkyMVCTests/
-├── skkyMVC3Tests/
-└── skkyWebTests/
+└── skky4Tests/
 ```
 
 ### Test File Naming

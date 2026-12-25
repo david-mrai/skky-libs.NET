@@ -9,9 +9,6 @@ Skky-libs.NET is a suite of professional utility libraries providing common func
 ```
 skky-libs.NET/
 ├── skky4/              Core utilities (.NET Framework 4.8 and .NET 11)
-├── skkyMVC/            ASP.NET MVC utilities
-├── skkyMVC3/           Legacy MVC 3 compatibility
-├── skkyWeb/            Web utilities
 ├── skky-libs.Tests/    Test suite
 └── scripts/            Build & automation scripts
 ```
@@ -25,33 +22,13 @@ Base utility library providing:
 - Extension methods
 - Instrumentation base classes
 
-### skkyMVC
-ASP.NET MVC specific utilities:
-- Controller helpers
-- Model binding utilities
-- View utilities
-- Attribute helpers
-
-### skkyMVC3
-Legacy support for MVC 3:
-- Backward compatibility layer
-- Migration utilities
-- Legacy patterns
-
-### skkyWeb
-Web-specific functionality:
-- HTTP utilities
-- Request/response helpers
-- Security utilities
-- Cookie management
-
 ## Design Patterns
 
 ### Layered Architecture
 ```
 Presentation Layer (MVC)
         ↓
-Business Logic Layer (skkyMVC/skkyWeb)
+Business Logic Layer
         ↓
 Data Access Layer (Repositories)
         ↓
@@ -73,7 +50,7 @@ Core Utilities (skky4)
 
 **Target frameworks**:
 - skky4 and the tests target .NET Framework 4.8 and .NET 11 (`net48;net11.0`)
-- skkyWeb and skkyMVC target .NET Framework 4.8 only. They are built on System.Web (Web Forms, charting, MVC 5), which does not exist on .NET 11
+- The old web projects skkyWeb, skkyMVC and skkyMVC3 were removed. They were built on System.Web, which does not exist on .NET 11, and are in the branch `archive/web-projects`
 
 ### Using skky4 on .NET 11
 
@@ -97,7 +74,7 @@ Core Utilities (skky4)
 ## Extension Points
 
 ### Adding New Utilities
-1. Add to appropriate project (skky4, skkyMVC, skkyWeb)
+1. Add to skky4
 2. Use extension methods where possible
 3. Add unit tests
 4. Document with XML comments
