@@ -52,6 +52,7 @@ namespace skky.Types
 		}
 		public ReturnStatusWithoutObject(int rc, string errorMessage)
 		{
+			code = rc;
 			err.Add(errorMessage);
 		}
 		public ReturnStatusWithoutObject(string errorMessage)

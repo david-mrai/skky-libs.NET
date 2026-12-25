@@ -28,34 +28,16 @@ namespace skky.web
 		{
 			skky.util.OutboundGuard.Check(url);
 
-			StreamWriter streamWriter = null;
+			var httpWebRequest = (HttpWebRequest)WebRequest.Create(url);
+			httpWebRequest.ContentType = HttpRequestOptions.CONST_ContentTypeJson;
+			httpWebRequest.Method = HttpRequestOptions.CONST_Post;
 
-			try
-			{
-				var httpWebRequest = (HttpWebRequest)WebRequest.Create(url);
-				httpWebRequest.ContentType = HttpRequestOptions.CONST_ContentTypeJson;
-				httpWebRequest.Method = HttpRequestOptions.CONST_Post;
-
-				//string json = "{\"user\":\"test\"," +
-				//			  "\"password\":\"bla\"}";
-
-				streamWriter = new StreamWriter(httpWebRequest.GetRequestStream());
+			using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
 				streamWriter.Write(json);
-				streamWriter.Flush();
 
-				var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
-				using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
-				{
-					streamWriter = null;
-
-					return streamReader.ReadToEnd();
-				}
-			}
-			finally
-			{
-				if (null == streamWriter)
-					streamWriter.Dispose();
-			}
+			using (var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse())
+			using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
+				return streamReader.ReadToEnd();
 		}
 	}
 }
