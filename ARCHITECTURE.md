@@ -60,7 +60,6 @@ Core Utilities (skky4)
     <section name="system.net" type="System.Configuration.IgnoreSection, System.Configuration.ConfigurationManager" />
   </configSections>
   ```
-- Binary serialization in `wwUtils` does not work: .NET 11 no longer includes `BinaryFormatter`. `SerializeObject` returns false and `DeSerializeObject` throws. Use XML serialization
 - Excel (OLE DB), image and registry helpers only work on Windows
 
 ## Best Practices

@@ -6,7 +6,6 @@ using Microsoft.Win32;
 
 using System.Xml;
 using System.Xml.Serialization;
-using System.Runtime.Serialization.Formatters.Binary;
 using System.Runtime.InteropServices;
 
 using System.Text.RegularExpressions;
@@ -386,58 +385,35 @@ namespace Westwind.Tools
 		/// </summary>
 		/// <param name="Instance">the object instance to serialize</param>
 		/// <param name="Filename"></param>
-		/// <param name="BinarySerialization">determines whether XML serialization or binary serialization is used</param>
 		/// <returns></returns>
-		public static bool SerializeObject(object Instance, string Filename, bool BinarySerialization) 
+		public static bool SerializeObject(object Instance, string Filename) 
 		{
 			bool retVal = true;
 
-			if (!BinarySerialization) 
+			XmlTextWriter writer = null;
+			try
 			{
-				XmlTextWriter writer = null;
-				try
-				{
-					XmlSerializer serializer = 
-						new XmlSerializer(Instance.GetType());
-		
-					// Create an XmlTextWriter using a FileStream.
-					Stream fs = new FileStream(Filename, FileMode.Create);
-					writer = 	new XmlTextWriter(fs, new UTF8Encoding());
-					writer.Formatting = Formatting.Indented;
-					writer.IndentChar = ' ';
-					writer.Indentation = 3;
-						
-					// Serialize using the XmlTextWriter.
-					serializer.Serialize(writer,Instance);
-				}
-				catch(Exception) 
-				{
-					retVal = false;
-				}
-				finally
-				{
-					if (writer != null)
-						writer.Close();
-				}
+				XmlSerializer serializer = 
+					new XmlSerializer(Instance.GetType());
+	
+				// Create an XmlTextWriter using a FileStream.
+				Stream fs = new FileStream(Filename, FileMode.Create);
+				writer = 	new XmlTextWriter(fs, new UTF8Encoding());
+				writer.Formatting = Formatting.Indented;
+				writer.IndentChar = ' ';
+				writer.Indentation = 3;
+					
+				// Serialize using the XmlTextWriter.
+				serializer.Serialize(writer,Instance);
 			}
-			else 
+			catch(Exception) 
 			{
-				Stream fs = null;
-				try
-				{
-					BinaryFormatter serializer = new BinaryFormatter();
-					fs = new FileStream(Filename, FileMode.Create);
-					serializer.Serialize(fs,Instance);
-				}
-				catch 
-				{
-					retVal = false;
-				}
-				finally
-				{
-					if (fs != null)
-						fs.Close();
-				}
+				retVal = false;
+			}
+			finally
+			{
+				if (writer != null)
+					writer.Close();
 			}
 		
 			return retVal;
@@ -448,46 +424,29 @@ namespace Westwind.Tools
 		/// </summary>
 		/// <param name="Filename">name of the file to serialize to</param>
 		/// <param name="ObjectType">The Type of the object. Use typeof(yourobject class)</param>
-		/// <param name="BinarySerialization">determines whether we use Xml or Binary serialization</param>
 		/// <returns>Instance of the deserialized object or null. Must be cast to your object type</returns>
-		public static object DeSerializeObject(string Filename, Type ObjectType, bool BinarySerialization) 
+		public static object DeSerializeObject(string Filename, Type ObjectType) 
 		{
-			if (!BinarySerialization) 
+			FileStream fs = null;
+			try 
 			{
+				// Create an instance of the XmlSerializer specifying type and namespace.
+				var serializer = new XmlSerializer(ObjectType);
 
-				FileStream fs = null;
-				try 
+				// A FileStream is needed to read the XML document.
+				fs = new FileStream(Filename, FileMode.Open);
+
+				using (var reader = new XmlTextReader(fs))
 				{
-					// Create an instance of the XmlSerializer specifying type and namespace.
-					var serializer = new XmlSerializer(ObjectType);
+					fs = null;
 
-					// A FileStream is needed to read the XML document.
-					fs = new FileStream(Filename, FileMode.Open);
-
-					using (var reader = new XmlTextReader(fs))
-					{
-						fs = null;
-
-						return serializer.Deserialize(reader);
-					}
-				}
-				finally
-				{
-					if (null != fs)
-						fs.Dispose();
+					return serializer.Deserialize(reader);
 				}
 			}
-			else 
+			finally
 			{
-				try
-				{
-					BinaryFormatter serializer = new BinaryFormatter();
-
-					using (var fs = new FileStream(Filename, FileMode.Open))
-						return serializer.Deserialize(fs);
-				}
-				finally
-				{ }
+				if (null != fs)
+					fs.Dispose();
 			}
 		}
 		#endregion
