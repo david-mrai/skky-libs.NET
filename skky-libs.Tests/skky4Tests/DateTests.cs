@@ -28,15 +28,45 @@ namespace skky.Tests.skky4Tests
 
             Assert.Equal(quarter, DateTimeHelper.FirstDayOfQuarter(now));
 
-            var toDate = Quarters("todate", 1);
+            var toDate = Periods("todate", "quarters", 1);
             Assert.Equal(quarter, toDate.GetStartDateTimeWithNull(now));
             Assert.Equal(now.Date, toDate.GetEndDateTimeWithNull(now));
-            Assert.Equal(quarter.AddMonths(-3), Quarters("todate", 2).GetStartDateTimeWithNull(now));
+            Assert.Equal(quarter.AddMonths(-3), Periods("todate", "quarters", 2).GetStartDateTimeWithNull(now));
 
-            var previous = Quarters("previous", 1);
+            var previous = Periods("previous", "quarters", 1);
             Assert.Equal(quarter.AddMonths(-3), previous.GetStartDateTimeWithNull(now));
             Assert.Equal(quarter, previous.GetEndDateTimeWithNull(now));
-            Assert.Equal(quarter.AddMonths(-12), Quarters("previous", 4).GetStartDateTimeWithNull(now));
+            Assert.Equal(quarter.AddMonths(-12), Periods("previous", "quarters", 4).GetStartDateTimeWithNull(now));
+        }
+
+        [Theory]
+        [InlineData(21)]
+        [InlineData(22)]
+        [InlineData(23)]
+        [InlineData(24)]
+        [InlineData(25)]
+        [InlineData(26)]
+        [InlineData(27)]
+        public void WeekRangesStartOnMonday(int day)
+        {
+            // Monday, December 21 to Sunday, December 27.
+            var now = new DateTime(2026, 12, day, 23, 59, 59);
+            var monday = new DateTime(2026, 12, 21);
+
+            Assert.Equal(monday, DateTimeHelper.FirstDayOfWeek(now));
+
+            var toDate = Periods("todate", "weeks", 1);
+            Assert.Equal(monday, toDate.GetStartDateTimeWithNull(now));
+            Assert.Equal(now.Date, toDate.GetEndDateTimeWithNull(now));
+            Assert.Equal(monday.AddDays(-7), Periods("todate", "weeks", 2).GetStartDateTimeWithNull(now));
+
+            var previous = Periods("previous", "weeks", 1);
+            Assert.Equal(monday.AddDays(-7), previous.GetStartDateTimeWithNull(now));
+            Assert.Equal(monday, previous.GetEndDateTimeWithNull(now));
+            Assert.Equal(monday.AddDays(-21), Periods("previous", "weeks", 3).GetStartDateTimeWithNull(now));
+
+            // "Past" counts back from today, not from Monday.
+            Assert.Equal(now.Date.AddDays(-7), Periods("past", "weeks", 1).GetStartDateTimeWithNull(now));
         }
 
         [Theory]
@@ -65,9 +95,9 @@ namespace skky.Tests.skky4Tests
             Assert.False(empty.Equals(null));
         }
 
-        private static DateSettings Quarters(string timeFrame, int count)
+        private static DateSettings Periods(string timeFrame, string timePeriod, int count)
         {
-            return new DateSettings { TimeConfigOption = 1, TimeFrame = timeFrame, TimePeriod = "quarters", NumberOfPeriods = count };
+            return new DateSettings { TimeConfigOption = 1, TimeFrame = timeFrame, TimePeriod = timePeriod, NumberOfPeriods = count };
         }
     }
 }

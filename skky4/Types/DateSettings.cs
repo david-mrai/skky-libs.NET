@@ -258,7 +258,7 @@ namespace skky.Types
 						switch (timePeriod)
 						{
 							case CONST_week:
-								return current.AddDays(-7 * NumberOfPeriods).Date;
+								return DateTimeHelper.FirstDayOfWeek(current.AddDays(-7 * NumberOfPeriods));
 							case CONST_month:
 								current = current.AddMonths(-1 * NumberOfPeriods).Date;
 								return new DateTime(current.Year, current.Month, 1);
@@ -275,7 +275,7 @@ namespace skky.Types
 						switch (timePeriod)
 						{
 							case CONST_week:
-								return current.AddDays((-7 * (NumberOfPeriods - 1)) + (-1 * (int)current.DayOfWeek) + 1).Date;
+								return DateTimeHelper.FirstDayOfWeek(current.AddDays(-7 * (NumberOfPeriods - 1)));
 							case CONST_month:
 								current = current.AddMonths(-1 * (NumberOfPeriods - 1)).Date;
 								return new DateTime(current.Year, current.Month, 1).Date;
@@ -402,7 +402,7 @@ namespace skky.Types
 						switch (timePeriod)
 						{
 							case CONST_week:
-								return current.AddDays((-1 * (int)current.DayOfWeek) + 1).Date;
+								return DateTimeHelper.FirstDayOfWeek(current);
 							case CONST_month:
 								return new DateTime(current.Year, current.Month, 1).Date;
 							case CONST_quarter:
