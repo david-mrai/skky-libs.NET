@@ -58,10 +58,10 @@ namespace skky.Security
 
 			if (true == this.ExcludeSymbols)
 			{
-				upperBound = PasswordGenerator.UBoundLowercaseOnly;
+				upperBound = PasswordGenerator.UBoundDigit;
 			}
 
-			int randomCharPosition = GetCryptographicRandomNumber(pwdCharArray.GetLowerBound(0), upperBound);
+			int randomCharPosition = GetCryptographicRandomNumber(pwdCharArray.GetLowerBound(0), upperBound + 1);
 
 			char randomChar = pwdCharArray[randomCharPosition];
 
@@ -78,7 +78,7 @@ namespace skky.Security
 		public string Generate()
 		{
 			// Pick random length between minimum and maximum   
-			int pwdLength = GetCryptographicRandomNumber(this.Minimum, this.Maximum);
+			int pwdLength = GetCryptographicRandomNumber(this.Minimum, this.Maximum + 1);
 
 			StringBuilder pwdBuffer = new StringBuilder();
 			pwdBuffer.Capacity = this.Maximum;

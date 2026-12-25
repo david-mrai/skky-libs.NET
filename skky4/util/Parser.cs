@@ -82,7 +82,7 @@ namespace skky.util
 				if (!string.IsNullOrWhiteSpace(sLast))
 					sLast += " ";
 
-				sLast += last;
+				sLast += suffix;
 			}
 
 			return new StringString(sFirst, sLast);
