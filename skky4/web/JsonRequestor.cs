@@ -7,6 +7,8 @@ namespace skky.web
 	{
 		public static string RequestOrig(string url)
 		{
+			skky.util.OutboundGuard.Check(url);
+
 			var request = WebRequest.Create(url);
 			//request.ContentType = "application/json; charset=utf-8";
 			request.Method = WebRequestMethods.Http.Post;
@@ -24,6 +26,8 @@ namespace skky.web
 		}
 		public static string Request(string url, string json)
 		{
+			skky.util.OutboundGuard.Check(url);
+
 			StreamWriter streamWriter = null;
 
 			try

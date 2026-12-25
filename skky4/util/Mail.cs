@@ -13,6 +13,7 @@ namespace skky.util
 
 		/// <summary>
 		/// Creates a client from the mail settings in the application config file. Sets the sender if the message has none.
+		/// The message must have its recipients, because OutboundGuard checks them.
 		/// </summary>
 		public static SmtpClient CreateClient(MailMessage msg)
 		{
@@ -21,10 +22,21 @@ namespace skky.util
 			if (null == msg.From && !string.IsNullOrWhiteSpace(settings.From))
 				msg.From = new MailAddress(settings.From);
 
-			return settings.CreateClient();
+			var client = settings.CreateClient();
 #else
-			return new SmtpClient();
+			var client = new SmtpClient();
 #endif
+			try
+			{
+				OutboundGuard.Check(client, msg);
+			}
+			catch
+			{
+				client.Dispose();
+				throw;
+			}
+
+			return client;
 		}
 
 		public static void Send(string toEmails, string ccEmails, string subject, string body, IEnumerable<string> attachmentFileNames = null, string from = "")

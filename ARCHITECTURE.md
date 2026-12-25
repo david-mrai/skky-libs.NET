@@ -60,6 +60,7 @@ Core Utilities (skky4)
     <section name="system.net" type="System.Configuration.IgnoreSection, System.Configuration.ConfigurationManager" />
   </configSections>
   ```
+- An application can limit which systems `Mail`, `StreamHelper` and `JsonRequestor` contact with `OutboundGuard.Enable`. Everything is allowed by default. New code in skky4 that opens a connection must call `OutboundGuard.Check` first
 - Excel (OLE DB), image and registry helpers only work on Windows
 
 ## Best Practices

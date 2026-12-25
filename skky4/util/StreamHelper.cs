@@ -138,6 +138,8 @@ namespace skky.util
 		{
 			HttpWebResponse Response;
 
+			OutboundGuard.Check(url);
+
 			//Retrieve the File
 			HttpWebRequest Request = (HttpWebRequest)HttpWebRequest.Create(url);
 			Request.Headers.Add("Translate: f");
