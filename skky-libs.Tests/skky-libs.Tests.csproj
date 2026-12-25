@@ -13,10 +13,4 @@
   <ItemGroup>
     <ProjectReference Include="..\skky4\skky4.csproj" />
   </ItemGroup>
-  <!-- skkyWeb and skkyMVC are built on System.Web, which only exists on .NET Framework. -->
-  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
-    <ProjectReference Include="..\skkyMVC\skkyMVC.csproj" />
-    <ProjectReference Include="..\skkyWeb\skkyWeb.csproj" />
-    <Reference Include="System.Web" />
-  </ItemGroup>
 </Project>

@@ -10,23 +10,7 @@ Core utility library for .NET Framework 4.8 and .NET 11 applications
 - Common utilities
 - Type helpers
 
-### skkyMVC
-ASP.NET MVC-specific utilities
-- Controller helpers
-- Model binding
-- View utilities
-
-### skkyMVC3
-Legacy ASP.NET MVC 3 compatibility library
-- Backward compatibility layer
-- MVC 3 specific features
-- Migration helpers
-
-### skkyWeb
-Web-specific utilities
-- HTTP handling
-- Request/response helpers
-- Web security utilities
+The old web projects skkyWeb, skkyMVC and skkyMVC3 are in the branch `archive/web-projects`.
 
 ## Quick Start
 
