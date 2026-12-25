@@ -412,6 +412,14 @@ namespace skky.util
 			return msg;
 		}
 
+		/// <summary>
+		/// The Monday of the week. Sunday is the last day of the week.
+		/// </summary>
+		public static DateTime FirstDayOfWeek(DateTime dt)
+		{
+			return dt.Date.AddDays(-(((int)dt.DayOfWeek + 6) % 7));
+		}
+
 		public static DateTime FirstDayOfQuarter(DateTime dt)
 		{
 			return new DateTime(dt.Year, dt.Month - (dt.Month - 1) % 3, 1);
