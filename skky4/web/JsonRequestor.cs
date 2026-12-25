@@ -1,5 +1,6 @@
 ﻿using System.IO;
-using System.Net;
+using System.Net.Http;
+using System.Text;
 
 namespace skky.web
 {
@@ -9,35 +10,27 @@ namespace skky.web
 		{
 			skky.util.OutboundGuard.Check(url);
 
-			var request = WebRequest.Create(url);
-			//request.ContentType = "application/json; charset=utf-8";
-			request.Method = WebRequestMethods.Http.Post;
-			//request.Accept = "application/json";
-
-			string text;
-			var response = (HttpWebResponse)request.GetResponse();
-
-			using (var sr = new StreamReader(response.GetResponseStream()))
-			{
-				text = sr.ReadToEnd();
-			}
-
-			return text;
+			using (var request = new HttpRequestMessage(HttpMethod.Post, url))
+				return GetText(request);
 		}
 		public static string Request(string url, string json)
 		{
 			skky.util.OutboundGuard.Check(url);
 
-			var httpWebRequest = (HttpWebRequest)WebRequest.Create(url);
-			httpWebRequest.ContentType = HttpRequestOptions.CONST_ContentTypeJson;
-			httpWebRequest.Method = HttpRequestOptions.CONST_Post;
+			using (var request = new HttpRequestMessage(HttpMethod.Post, url))
+			{
+				request.Content = new ByteArrayContent(Encoding.UTF8.GetBytes(json ?? string.Empty));
+				request.Content.Headers.TryAddWithoutValidation("Content-Type", HttpRequestOptions.CONST_ContentTypeJson);
 
-			using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
-				streamWriter.Write(json);
+				return GetText(request);
+			}
+		}
 
-			using (var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse())
-			using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
-				return streamReader.ReadToEnd();
+		private static string GetText(HttpRequestMessage request)
+		{
+			using (var response = WebClientHelper.Send(request))
+			using (var reader = new StreamReader(response.Content.ReadAsStream()))
+				return reader.ReadToEnd();
 		}
 	}
 }

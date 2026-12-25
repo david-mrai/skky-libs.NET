@@ -458,6 +458,7 @@ namespace Westwind.Tools
 		/// </summary>
 		/// <param name="GetUserName"></param>
 		/// <returns></returns>
+		[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 		public static string GetSystemPassword(bool GetUserName) 
 		{
 			RegistryKey RegKey = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon");

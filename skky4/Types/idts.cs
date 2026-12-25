@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace skky.Types
 {
-	public class idts : Iidts
+	public class @idts : Iidts
 	{
 		private static object m_TransactionObject = new object();
 		private static long m_TransactionId = 0;

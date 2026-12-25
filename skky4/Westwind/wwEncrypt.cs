@@ -28,10 +28,9 @@ namespace Westwind.Tools
 			if (EncryptionKey == null)
 				EncryptionKey = Key;
 
-			TripleDESCryptoServiceProvider des =  new TripleDESCryptoServiceProvider();
-			MD5CryptoServiceProvider hashmd5 = new MD5CryptoServiceProvider();
+			TripleDES des = TripleDES.Create();
 
-			des.Key = hashmd5.ComputeHash(Encoding.ASCII.GetBytes(EncryptionKey));
+			des.Key = MD5.HashData(Encoding.ASCII.GetBytes(EncryptionKey));
 			des.Mode = CipherMode.ECB;
 			
 			ICryptoTransform Transform = des.CreateEncryptor();
@@ -76,10 +75,9 @@ namespace Westwind.Tools
 			if (EncryptionKey == null)
 				EncryptionKey = Key;
 
-			TripleDESCryptoServiceProvider des =  new TripleDESCryptoServiceProvider();
-			MD5CryptoServiceProvider hashmd5 = new MD5CryptoServiceProvider();
+			TripleDES des = TripleDES.Create();
 
-			des.Key = hashmd5.ComputeHash(Encoding.ASCII.GetBytes(EncryptionKey));
+			des.Key = MD5.HashData(Encoding.ASCII.GetBytes(EncryptionKey));
 			des.Mode = CipherMode.ECB;
 
 			ICryptoTransform Transform = des.CreateDecryptor();

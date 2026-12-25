@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.IO;
 using System.Diagnostics;
-using System.Net;
+using System.Net.Http;
 
 namespace skky.util
 {
@@ -136,55 +136,15 @@ namespace skky.util
 		/// <param name="filePath"></param>
 		public static void DownloadFile(string url, string filePath)
 		{
-			HttpWebResponse Response;
-
 			OutboundGuard.Check(url);
 
-			//Retrieve the File
-			HttpWebRequest Request = (HttpWebRequest)HttpWebRequest.Create(url);
-			Request.Headers.Add("Translate: f");
-			Request.Credentials = CredentialCache.DefaultCredentials;
-			try
+			using (var request = new HttpRequestMessage(HttpMethod.Get, url))
 			{
-				Response = (HttpWebResponse)Request.GetResponse();
-			}
-			catch (WebException e)
-			{
-				// Check to see if the remote host return a response
-				if (e.Response != null)
-				{
-					e.Response.Close();
-				}
-				Debug.WriteLine("Error accessing Url " + url);
-				// EventLogUtil.WriteToLog(Assembly.GetExecutingAssembly().ToString(), System.Reflection.MethodBase.GetCurrentMethod().Name.ToString() + " encountered an error. " + e.Message, EventLogEntryType.Error);
-				throw;
-			}
+				request.Headers.Add("Translate", "f");
 
-			Stream respStream = null;
-
-			try
-			{
-				respStream = Response.GetResponseStream();
-				// Get the file saved to the destination file path.
-				FileHelper.CopyStreamToDisk(respStream, filePath);
-			}
-			catch (Exception e)
-			{
-				Debug.WriteLine("Error writing to:  " + filePath + e.Message);
-				//TODO: Add Trace Logging
-				// EventLogUtil.WriteToLog(Assembly.GetExecutingAssembly().ToString(), System.Reflection.MethodBase.GetCurrentMethod().Name.ToString() + " encountered an error." + e.Message, EventLogEntryType.Error);
-				throw;
-			}
-			finally
-			{
-				if (respStream != null)
-				{
-					respStream.Close();
-				}
-				if (Response != null)
-				{
-					Response.Close();
-				}
+				using (var response = skky.web.WebClientHelper.Send(request, useDefaultCredentials: true))
+				using (var respStream = response.Content.ReadAsStream())
+					FileHelper.CopyStreamToDisk(respStream, filePath);
 			}
 		}
 		#endregion

@@ -748,6 +748,7 @@ namespace skky.util
 		}
 
 		#region LinkedResourceCollection.AddGif
+		[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 		public static void AddGif(this LinkedResourceCollection instance, Bitmap bitmap, string contentID)
 		{
 			if (instance == null)

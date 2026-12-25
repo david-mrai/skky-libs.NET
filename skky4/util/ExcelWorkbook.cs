@@ -10,6 +10,7 @@ using System.Runtime.InteropServices;
 
 namespace skky.util
 {
+	[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 	public class ExcelWorkbook
 	{
 		public enum FileType {

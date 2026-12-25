@@ -6,7 +6,7 @@ using System.Runtime.Serialization;
 namespace skky.web
 {
 	[DataContract]
-	public class json
+	public class @json
 	{
 		[DataMember]
 		public string innerHTML { get; set; }

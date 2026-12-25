@@ -43,6 +43,30 @@ namespace skky.Tests.skky4Tests
             Assert.Equal("caf\u00e9", util.Security.DecryptString(encrypted, "passphrase"));
         }
 
+        // The expected values of the next two tests were computed on .NET Framework.
+        [Fact]
+        public void Hashes_StayTheSame()
+        {
+            const string text = "caf\u00e9 1";
+
+            Assert.Equal("A8-42-9C-E5-8F-18-DD-1A-CF-8F-82-C3-2E-34-9E-F3", text.HashString());
+            Assert.True(text.CompareHashString("caf\u00e9 1"));
+            Assert.False(text.CompareHashString("caf\u00e9 2"));
+            Assert.Equal("vxX9O25HEOt2OlOgCLYQJamDN4Y=", util.Security.HashPassword(text));
+            Assert.Equal("qEKc5Y8Y3RrPj4LDLjSe8w==", util.Security.HashPasswordMD5(text));
+            Assert.Equal("DB-20-2F-45-B0-09-09-B3-AE-0C-9F-E3-93-A4-D2-4F", util.Security.EncryptPasswordMD5AsciiWithDashes(text));
+            Assert.Equal("c5a88277ce9fe3177f733ec85cbea23c", skky.Types.SkkyRepository.CreateMD5(text));
+        }
+
+        [Fact]
+        public void EncryptedText_StaysTheSame()
+        {
+            Assert.Equal("q/pvwIn7c/4=", util.Security.EncryptString("caf\u00e9 1", "passphrase"));
+            Assert.Equal("caf\u00e9 1", util.Security.DecryptString("q/pvwIn7c/4=", "passphrase"));
+            Assert.Equal("oBvOtscjIYdqnY6tdGVLpg==", Westwind.Tools.wwEncrypt.EncryptString("hello world", "passphrase"));
+            Assert.Equal("hello world", Westwind.Tools.wwEncrypt.DecryptString("oBvOtscjIYdqnY6tdGVLpg==", "passphrase"));
+        }
+
         // Grid searches. string.Contains has more overloads on .NET 11.
         [Theory]
         [InlineData("cn", "Pi one,Pi two")]
