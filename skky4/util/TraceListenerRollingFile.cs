@@ -116,7 +116,7 @@ namespace skky.util
 							fullPath = Path.GetFullPath(initializeData);
 
 					FileInfo fileInfo = new FileInfo(fullPath);
-					if (fileInfo.Directory.Exists)
+					if (EnsureDirectory(fileInfo.Directory))
 					{
 						path = fileInfo.Directory.FullName;
 						genericLogPattern = fileInfo.Name;
@@ -145,6 +145,25 @@ namespace skky.util
 		#endregion
 
 		#region EnsureWriter
+
+		/// <summary>
+		/// Creates the folder of the log if it is missing. Logging must not stop the program, so a folder that cannot be created
+		/// is only reported to the debugger.
+		/// </summary>
+		private static bool EnsureDirectory(DirectoryInfo directory)
+		{
+			try
+			{
+				// Does nothing if the folder exists.
+				directory.Create();
+				return true;
+			}
+			catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+			{
+				Debugger.Log(0, null, "TraceListenerRollingFile: unable to create " + directory.FullName + ": " + ex.Message + Environment.NewLine);
+				return false;
+			}
+		}
 
 		internal bool EnsureWriter(LogFileData logFile)
 		{
