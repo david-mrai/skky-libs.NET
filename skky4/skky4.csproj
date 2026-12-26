@@ -8,7 +8,6 @@
   <ItemGroup>
     <!-- These files were never part of the build. -->
     <Compile Remove="Types\EmissionsPoint.cs;Types\SkkyAirFlifo.cs;Types\SkkyEmmissionPnr.cs;Types\SkkySegment.cs" />
-    <Content Include="ThirdParty\NPOI.dll" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="log4net" Version="3.6.0" />
