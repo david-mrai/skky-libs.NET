@@ -1,13 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
+    <!-- xunit.v3 runs the tests as a program of their own. -->
+    <OutputType>Exe</OutputType>
     <RootNamespace>skky.Tests</RootNamespace>
     <AssemblyName>skky-libs.Tests</AssemblyName>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
-    <PackageReference Include="xunit" Version="2.9.3" />
+    <!-- mtp-off: dotnet test runs these tests with VSTest, like the MSTest projects. -->
+    <PackageReference Include="xunit.v3.mtp-off" Version="4.0.4" />
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
   <ItemGroup>
