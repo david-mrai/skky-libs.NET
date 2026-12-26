@@ -60,7 +60,7 @@ msbuild skky.sln /p:Configuration=Release /p:Platform="Any CPU"
 
 Current dependencies (all up-to-date):
 - log4net 3.6.0
-- Newtonsoft.Json 13.0.1
+- Newtonsoft.Json 13.0.4
 - System packages (4.3+)
 
 Restore packages:

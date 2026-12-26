@@ -29,7 +29,7 @@ Security considerations for skky-libs.NET projects.
 ### NuGet Packages
 - [ ] All packages current
 - [x] log4net 3.6.0 ✓
-- [x] Newtonsoft.Json 13.0.1 ✓
+- [x] Newtonsoft.Json 13.0.4 ✓
 - [x] System packages updated ✓
 - [ ] Scan regularly for vulnerabilities
 
