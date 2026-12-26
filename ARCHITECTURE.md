@@ -45,7 +45,7 @@ Core Utilities (skky4)
 
 **Current**:
 - log4net 3.6.0 - Logging
-- Newtonsoft.Json 13.0.1 - JSON serialization
+- Newtonsoft.Json 13.0.4 - JSON serialization
 - System packages (current versions)
 
 **Target frameworks**:
